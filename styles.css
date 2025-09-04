@@ -1,0 +1,1069 @@
+/* 全局重置和基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+    animation: backgroundShift 20s ease-in-out infinite;
+}
+
+@keyframes backgroundShift {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+/* 主容器 */
+.main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.25), 
+                0 16px 32px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    border-radius: 32px;
+    overflow: hidden;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    position: relative;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.main-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, 
+        #667eea 0%, 
+        #764ba2 25%, 
+        #f093fb 50%, 
+        #4facfe 75%, 
+        #00f2fe 100%);
+    background-size: 400% 100%;
+    animation: rainbow 8s ease-in-out infinite;
+}
+
+@keyframes rainbow {
+    0%, 100% { background-position: 0% 50%; }
+    25% { background-position: 100% 50%; }
+    50% { background-position: 200% 50%; }
+    75% { background-position: 300% 50%; }
+}
+
+/* 头部横幅 */
+.hero-section {
+    background: linear-gradient(135deg, 
+        #667eea 0%, 
+        #764ba2 20%, 
+        #f093fb 40%, 
+        #4facfe 60%, 
+        #00f2fe 80%, 
+        #667eea 100%);
+    padding: 80px 50px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+    opacity: 0.6;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.company-logo {
+    font-size: 64px;
+    margin-bottom: 24px;
+    opacity: 0.95;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    animation: float 6s ease-in-out infinite;
+}
+
+.company-name-cn {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(45deg, #ffffff, #f0f9ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.company-name-th {
+    font-size: 38px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    opacity: 0.95;
+    font-family: 'Sarabun', 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.job-title {
+    margin-top: 40px;
+}
+
+.job-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.job-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.job-title h3 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.job-title h4 {
+    font-size: 32px;
+    font-weight: 500;
+    opacity: 0.95;
+    font-family: 'Sarabun', 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 主要内容区域 */
+.content-section {
+    padding: 50px;
+}
+
+/* 薪资亮点 */
+.salary-highlight {
+    margin-bottom: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.salary-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    color: white;
+    padding: 36px 48px;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4), 
+                0 8px 25px rgba(102, 126, 234, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-30px);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+}
+
+.salary-card:hover {
+    transform: translateY(-35px) scale(1.02);
+    box-shadow: 0 25px 80px rgba(102, 126, 234, 0.5), 
+                0 12px 35px rgba(102, 126, 234, 0.4);
+}
+
+.salary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.salary-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.salary-card i {
+    font-size: 40px;
+    opacity: 0.95;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.icon-sparkle {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    font-size: 20px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+    50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+}
+
+.salary-amount {
+    font-size: 32px;
+    font-weight: 800;
+    display: block;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.salary-period {
+    font-size: 16px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.salary-badge {
+    font-size: 24px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* 工作详情卡片 */
+.job-details {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-bottom: 50px;
+}
+
+.detail-card {
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08), 
+                0 4px 16px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.detail-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    border-radius: 24px 24px 0 0;
+}
+
+.detail-card:hover::before {
+    transform: scaleX(1);
+}
+
+.detail-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 
+                0 8px 25px rgba(102, 126, 234, 0.15);
+    border-color: rgba(102, 126, 234, 0.2);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f1f5f9;
+    position: relative;
+}
+
+.card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 1px;
+}
+
+.card-header i {
+    font-size: 24px;
+    color: #667eea;
+    width: 28px;
+    text-align: center;
+    filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.2));
+}
+
+.card-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1f2937;
+    background: linear-gradient(135deg, #1f2937, #4b5563);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.card-content p {
+    margin-bottom: 12px;
+    color: #4b5563;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* 泰语文字特殊样式 - 统一放大1.5倍 */
+.thai-text {
+    font-size: 1.5em !important;
+    font-family: 'Sarabun', 'Noto Sans Thai', 'Inter', sans-serif !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    letter-spacing: 0.3px;
+}
+
+/* 针对不同容器中的泰语文字进行优化 */
+.card-content .thai-text {
+    font-size: 22.5px !important;
+    margin-bottom: 10px;
+}
+
+.requirement-item .thai-text {
+    font-size: 21px !important;
+    color: #6b7280;
+}
+
+.cta-content .thai-text {
+    font-size: 30px !important;
+    opacity: 0.95;
+}
+
+.company-info .thai-text {
+    font-size: 24px !important;
+}
+
+.footer-links .thai-text {
+    font-size: 21px !important;
+}
+
+.card-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* 职位要求特殊样式 */
+.requirement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 16px;
+    border-left: 5px solid #667eea;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.requirement-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.02) 0%, rgba(118, 75, 162, 0.02) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.requirement-item:hover::before {
+    opacity: 1;
+}
+
+.requirement-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-left-color: #764ba2;
+}
+
+.requirement-item:last-child {
+    margin-bottom: 0;
+}
+
+.requirement-item i {
+    font-size: 20px;
+    color: #667eea;
+    margin-top: 3px;
+    width: 24px;
+    text-align: center;
+    filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.2));
+}
+
+.requirement-item div p {
+    margin-bottom: 6px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.requirement-item div p:first-child {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.requirement-item div p:last-child {
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* 联系方式 */
+.contact-section {
+    margin-bottom: 50px;
+}
+
+.contact-section h3 {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 32px;
+    color: #1f2937;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.contact-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    border-radius: 2px;
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #f1f5f9 100%);
+    padding: 32px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    transition: all 0.4s ease;
+    border: 2px solid rgba(226, 232, 240, 0.5);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.contact-card:hover::before {
+    opacity: 0.08;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.contact-card i {
+    font-size: 28px;
+    color: #667eea;
+    width: 36px;
+    text-align: center;
+    filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.2));
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.contact-label {
+    font-size: 14px;
+    color: #6b7280;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.contact-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-value:hover {
+    color: #667eea;
+    transform: translateX(2px);
+}
+
+/* 行动号召区域 */
+.cta-section {
+    background: linear-gradient(135deg, 
+        #667eea 0%, 
+        #764ba2 20%, 
+        #f093fb 40%, 
+        #4facfe 60%, 
+        #00f2fe 80%, 
+        #667eea 100%);
+    color: white;
+    padding: 60px 50px;
+    border-radius: 32px;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25), 
+                0 12px 32px rgba(102, 126, 234, 0.3);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease-in-out infinite;
+}
+
+.cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+    opacity: 0.8;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 1;
+}
+
+.cta-content h3 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cta-content h4 {
+    font-size: 34px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    opacity: 0.95;
+    font-family: 'Sarabun', 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.cta-content p {
+    margin-bottom: 12px;
+    opacity: 0.9;
+    font-size: 18px;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 36px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    color: #667eea;
+    box-shadow: 0 8px 32px rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 40px rgba(255, 255, 255, 0.4);
+    color: #764ba2;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* 页脚 */
+.footer {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+    padding: 40px 50px;
+    text-align: center;
+    border-top: 2px solid rgba(102, 126, 234, 0.1);
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.company-info h4 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #1f2937, #4b5563);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.company-info h5 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #6b7280;
+    font-family: 'Sarabun', 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+}
+
+.footer-links span {
+    font-size: 16px;
+    color: #9ca3af;
+    font-style: italic;
+    font-weight: 500;
+}
+
+
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .main-container {
+        margin: 15px;
+        border-radius: 24px;
+    }
+    
+    .hero-section {
+        padding: 50px 30px;
+    }
+    
+    .company-logo {
+        font-size: 48px;
+    }
+    
+    .company-name-cn {
+        font-size: 28px;
+    }
+    
+    .company-name-th {
+        font-size: 24px;
+    }
+    
+    .job-title h3 {
+        font-size: 26px;
+    }
+    
+    .job-title h4 {
+        font-size: 22px;
+    }
+    
+    .content-section {
+        padding: 30px;
+    }
+    
+    .salary-card {
+        padding: 24px 30px;
+        transform: translateY(-20px);
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    
+    .salary-amount {
+        font-size: 28px;
+    }
+    
+    .contact-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .contact-card {
+        padding: 24px;
+    }
+    
+    .cta-section {
+        padding: 40px 30px;
+    }
+    
+    .cta-content h3 {
+        font-size: 24px;
+    }
+    
+    .cta-content h4 {
+        font-size: 26px;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+        padding: 16px 32px;
+    }
+    
+    .footer {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-section {
+        padding: 40px 25px;
+    }
+    
+    .company-logo {
+        font-size: 40px;
+    }
+    
+    .company-name-cn {
+        font-size: 24px;
+    }
+    
+    .company-name-th {
+        font-size: 20px;
+    }
+    
+    .job-title h3 {
+        font-size: 22px;
+    }
+    
+    .job-title h4 {
+        font-size: 18px;
+    }
+    
+    .content-section {
+        padding: 25px;
+    }
+    
+    .detail-card {
+        padding: 24px;
+    }
+    
+    .requirement-item {
+        padding: 16px;
+    }
+    
+    .salary-card {
+        padding: 20px 24px;
+    }
+    
+    .contact-card {
+        padding: 20px;
+        gap: 16px;
+    }
+    
+    .cta-section {
+        padding: 30px 25px;
+    }
+    
+    .cta-content h3 {
+        font-size: 20px;
+    }
+    
+    .cta-content h4 {
+        font-size: 22px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 14px 28px;
+        font-size: 16px;
+    }
+}
+
+/* 增强动画效果 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes glow {
+    0%, 100% { 
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4), 
+                    0 8px 25px rgba(102, 126, 234, 0.3);
+    }
+    50% { 
+        box-shadow: 0 25px 80px rgba(102, 126, 234, 0.5), 
+                    0 12px 35px rgba(102, 126, 234, 0.4);
+    }
+}
+
+@keyframes textGlow {
+    0%, 100% { text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+    50% { text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.detail-card {
+    animation: fadeInUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+.detail-card:nth-child(1) { animation-delay: 0.2s; }
+.detail-card:nth-child(2) { animation-delay: 0.4s; }
+.detail-card:nth-child(3) { animation-delay: 0.6s; }
+
+.contact-card {
+    animation: slideInLeft 0.6s ease forwards;
+    opacity: 0;
+}
+
+.contact-card:nth-child(1) { animation-delay: 0.3s; }
+.contact-card:nth-child(2) { animation-delay: 0.5s; }
+
+/* 浮动动画 */
+.company-logo {
+    animation: float 6s ease-in-out infinite;
+}
+
+.salary-card {
+    animation: glow 3s ease-in-out infinite;
+}
+
+.company-name-cn, .company-name-th {
+    animation: textGlow 4s ease-in-out infinite;
+}
+
+.job-badge {
+    animation: pulse 3s ease-in-out infinite;
+}
+
+/* 悬停时的特殊效果 */
+.detail-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 
+                0 8px 25px rgba(102, 126, 234, 0.15);
+    animation-play-state: paused;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+    animation-play-state: paused;
+}
+
+.salary-card:hover {
+    animation-play-state: paused;
+}
+
+/* 按钮增强效果 */
+.btn-primary, .btn-secondary {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before, .btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-secondary::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.btn-secondary:hover::before {
+    left: 100%;
+}
+
+/* 额外的交互效果 */
+.requirement-item:hover {
+    animation: none;
+}
+
+.job-badge:hover {
+    animation-play-state: paused;
+}
+
+/* 打印样式 */
+@media print {
+    .main-container {
+        box-shadow: none;
+        margin: 0;
+    }
+    
+    .hero-section {
+        background: #4f46e5 !important;
+        -webkit-print-color-adjust: exact;
+    }
+    
+    .cta-buttons {
+        display: none;
+    }
+}
